@@ -20,3 +20,24 @@ def input_ip():
         if not teks or validasi_ip(teks):
             return teks
         print("Alamat IP tidak valid. Contoh yang benar: 192.168.1.1")
+
+def ping_ip(ip):
+    """Mengirim satu ping. True jika ada balasan."""
+    windows = platform.system() == "Windows"
+    opsi_jumlah = "-n" if windows else "-c"
+    try:
+        hasil = subprocess.run(
+            ["ping", opsi_jumlah, "1", ip],
+            capture_output=True,
+            text=True,
+            errors="ignore",
+            timeout=5,
+        )
+    except subprocess.TimeoutExpired:
+        return False
+
+    # Di Windows, "Destination host unreachable" bisa tetap dianggap sukses,
+    # jadi balasan asli dipastikan lewat adanya "TTL=".
+    if windows:
+        return hasil.returncode == 0 and "TTL=" in hasil.stdout.upper()
+    return hasil.returncode == 0
