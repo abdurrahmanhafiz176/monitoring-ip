@@ -21,6 +21,7 @@ def input_ip():
             return teks
         print("Alamat IP tidak valid. Contoh yang benar: 192.168.1.1")
 
+
 def ping_ip(ip):
     """Mengirim satu ping. True jika ada balasan."""
     windows = platform.system() == "Windows"
@@ -43,6 +44,23 @@ def ping_ip(ip):
     return hasil.returncode == 0
 
 
- def cek_status(ip):
+def cek_status(ip):
     """Mengembalikan status ONLINE atau OFFLINE."""
-    return "ONLINE" if ping_ip(ip) else "OFFLINE"   
+    return "ONLINE" if ping_ip(ip) else "OFFLINE"
+
+
+def main():
+    print("=== IP Address Scanner ===")
+    while True:
+        ip = input_ip()
+        if not ip:
+            break
+        try:
+            print(f"{ip} : {cek_status(ip)}")
+        except FileNotFoundError:
+            print("Perintah 'ping' tidak ditemukan di komputer ini.")
+            break
+
+
+if __name__ == "__main__":
+    main()       
