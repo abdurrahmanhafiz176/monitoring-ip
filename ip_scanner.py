@@ -41,3 +41,8 @@ def ping_ip(ip):
     if windows:
         return hasil.returncode == 0 and "TTL=" in hasil.stdout.upper()
     return hasil.returncode == 0
+
+
+ def cek_status(ip):
+    """Mengembalikan status ONLINE atau OFFLINE."""
+    return "ONLINE" if ping_ip(ip) else "OFFLINE"   
