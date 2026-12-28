@@ -80,7 +80,39 @@ def add_monitored_ip():
     except OSError:
         print("[ERROR] Gagal menyimpan IP!")
 
+def list_monitored_ips():
+    """Menampilkan semua IP yang tersimpan dalam daftar monitoring."""
+
+    print("\n========== DAFTAR IP MONITORING ==========")
+
+    # Memeriksa apakah file data tersedia
+    if not DATA_FILE.exists():
+        print("[INFO] Belum ada IP yang terdaftar.")
+        return
+
+    # Membaca data IP dari file JSON
+    try:
+        with open(DATA_FILE, "r") as file:
+            monitored_ips = json.load(file)
+
+    except (json.JSONDecodeError, OSError):
+        print("[ERROR] Gagal membaca data IP!")
+        return
+
+    # Memeriksa apakah daftar IP kosong
+    if not monitored_ips:
+        print("[INFO] Belum ada IP yang terdaftar.")
+        return
+
+    # Menampilkan seluruh IP
+    for nomor, ip in enumerate(monitored_ips, start=1):
+        print(f"{nomor}. {ip}")
+
+    print("-----------------------------------------")
+    print(f"Total IP: {len(monitored_ips)}")
+    print("=========================================")
 
 if __name__ == "__main__":
     get_device_info()
     add_monitored_ip()
+    list_monitored_ips()
